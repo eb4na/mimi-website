@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discography</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light custom-centered-nav fixed-top">
+    <a class="navbar-brand me-4" href="index.html">Discography</a>
+    <a class="navbar-brand" href="about.html">MIMI</a>
+  </nav>
+
+
+
+
+
+<div class="container about-container">
+  <div class="row align-items-center">
+    <div class="col-md-6">
+      <img src="https://i.scdn.co/image/ab6761610000e5ebdf7f4304507ebb33c234a2b1" alt="MIMI" class="profile-img">
+    </div>
+   <div class="col-md-6 about-content" style="color: #706c6c;">
+      <h2>MIMI</h2>
+<p>MIMIは、その感情豊かで心に響く音楽で知られる才能あるミュージシャンです。さまざまなジャンルを融合させた独自のスタイルで、MIMIはリスナーの心に深く響く楽曲を作り出します。</p>
+<p>若い頃から音楽の道を歩み始めたMIMIは、脆さと強さを兼ね備えた独特のサウンドを築き上げてきました。歌詞では、愛や喪失、自己成長といったテーマがよく描かれます。</p>
+<p>人気のあるリリース作品も多数あり、ファン層も拡大しているMIMIは、世界中の人々とつながる音楽を作り続けています。それぞれの曲が物語を語り、リスナーをMIMIの芸術的な世界へと誘います。</p>
+<p>MIMIの音楽を通してその旅路を追い、新しいリリースや今後のプロジェクトの情報をチェックしましょう。</p>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .about-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+  
+  .profile-img {
+    width: 100%;
+    border-radius: 10px;
+  }
+  
+  .about-content h2 {
+    color: #5c5959;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  
+  .about-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    color: #757171;
+  }
+</style>
+
+
+
+
+
+
+
+ 
+  <div class="dots-container"></div>
+
+  <!-- your other HTML (videos, lyrics, etc.) here -->
+ 
+
+<style>
+.dots-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;   /* force full screen width */
+  height: 100vh;  /* force full screen height */
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;    /* keep dots behind your content */
+}
+
+.dot {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: rise linear forwards;
+}
+
+.dot.left-side {
+  left: 0;
+}
+
+.dot.right-side {
+  right: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50vh) scale(1.2);
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.7);
+    opacity: 0;
+  }
+}
+</style>
+
+<script>
+function createDot() {
+  const container = document.querySelector('.dots-container');
+  const dot = document.createElement('div');
+  dot.classList.add('dot');
+
+  // Randomly choose between left and right sides
+  if (Math.random() > 0.5) {
+    dot.classList.add('left-side');
+    // Position from left side with random offset
+    dot.style.left = Math.random() * 50 + 'vw'; // Only use left half of screen
+  } else {
+    dot.classList.add('right-side');
+    // Position from right side with random offset
+    dot.style.right = Math.random() * 50 + 'vw'; // Only use right half of screen
+  }
+
+  // random size
+  const size = 3 + Math.random() * 6;
+  dot.style.width = size + 'px';
+  dot.style.height = size + 'px';
+
+  // random animation speed
+  const duration = 2 + Math.random() * 6;
+  dot.style.animationDuration = duration + 's';
+
+  container.appendChild(dot);
+
+  setTimeout(() => dot.remove(), duration * 10000);
+}
+
+// spawn dots
+setInterval(createDot, 150);
+</script>
+
+
+  <style>
+    .social-footer {
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 40px; /* spacing between links */
+    }
+
+    .social-footer a {
+      color: #8c8585;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    .social-footer a:hover {
+      color: #423535; /* darker gray on hover */
+    }
+  </style>
+  
+  <!-- Footer -->
+  <footer class="social-footer">
+    <a href="https://open.spotify.com/user/ylgtv6dul5ygof7pvtd8m65i4" target="_blank">Spotify</a>
+    <a href="https://www.youtube.com/@MIMI...official" target="_blank">YouTube</a>
+    <a href="https://x.com/mimi_3mi" target="_blank">Twitter (X)</a>
+  </footer>
+  <style>
+    html, body {
+  height: 100%;
+}
+
+
+
+
+<style>
+       .about-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    }
+    
+    .profile-img {
+      width: 100%;
+      border-radius: 10px;
+      transition: all 0.4s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .profile-img:hover {
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+    }
+    
+    .about-content {
+      padding: 20px;
+      transition: all 0.4s ease;
+    }
+    
+    .about-content:hover {
+      transform: translateY(-5px);
+    }
+    
+    .about-content h2 {
+      color: #4e4b4b;
+      margin-bottom: 20px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+    
+    .about-content:hover h2 {
+      /* color: #868488; */
+      transform: translateX(5px);
+    }
+    
+    .about-content p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #817e7e;
+      transition: all 0.3s ease;
+    }
+    
+    .about-content:hover p {
+      transform: translateX(3px);
+    }
+    </style>
+    <style>
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+.social-footer {
+  margin-top: auto;
+}
+
+  </style>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discography</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+        rel="stylesheet" 
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+        crossorigin="anonymous">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light custom-centered-nav fixed-top">
+    <a class="navbar-brand me-4" href="index.html">Discography</a>
+    <a class="navbar-brand" href="about.html">MIMI</a>
+  </nav>
+
+  <!-- animation gray dots -->
+  <!-- <div class="dots-container">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div> -->
+
+
+
+
+
+<!-- Spinning Vinyl -->
+<div class="vinyl-container">
+  <!-- <img src="https://vinylart.co/wp-content/uploads/2019/11/10inblkwlabelweb.png" alt="Spinning Vinyl" sizes="(max-width: 600px) 100vw, 600px"> -->
+</div>
+<style>
+.vinyl-container {
+  position: fixed;       /* fixed so it stays while scrolling */
+  top: 50%;              /* center vertically */
+  left: 50%;             /* center horizontally */
+  transform: translate(-50%, -50%);
+  width: 200px;          /* adjust size as needed */
+  height: 200px;
+  z-index: 0;            /* below videos but above dots */
+  pointer-events: none;  /* clicks go through */
+  opacity: 0.1;          /* subtle effect, adjust */
+  animation: spin 10s linear infinite;
+}
+
+.vinyl-container img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+</style>
+
+
+
+
+
+
+<body>
+  <div class="dots-container"></div>
+
+  <!-- your other HTML (videos, lyrics, etc.) here -->
+</body>
+
+<style>
+.dots-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;   /* force full screen width */
+  height: 100vh;  /* force full screen height */
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;    /* keep dots behind your content */
+}
+
+.dot {
+  position: absolute;
+  bottom: -10px;
+  width: 6px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: rise linear forwards;
+}
+
+.dot.left-side {
+  left: 0;
+}
+
+.dot.right-side {
+  right: 0;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-50vh) scale(1.2);
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.7);
+    opacity: 0;
+  }
+}
+</style>
+
+<script>
+function createDot() {
+  const container = document.querySelector('.dots-container');
+  const dot = document.createElement('div');
+  dot.classList.add('dot');
+
+  // Randomly choose between left and right sides
+  if (Math.random() > 0.5) {
+    dot.classList.add('left-side');
+    // Position from left side with random offset
+    dot.style.left = Math.random() * 50 + 'vw'; // Only use left half of screen
+  } else {
+    dot.classList.add('right-side');
+    // Position from right side with random offset
+    dot.style.right = Math.random() * 50 + 'vw'; // Only use right half of screen
+  }
+
+  // random size
+  const size = 3 + Math.random() * 6;
+  dot.style.width = size + 'px';
+  dot.style.height = size + 'px';
+
+  // random animation speed
+  const duration = 2 + Math.random() * 6;
+  dot.style.animationDuration = duration + 's';
+
+  container.appendChild(dot);
+
+  setTimeout(() => dot.remove(), duration * 10000);
+}
+
+// spawn dots
+setInterval(createDot, 150);
+</script>
+<br>
+<br>
+<br>
+
+  <!-- Video Section -->
+  <div class="videos-row">
+
+    <!-- Video 1 -->
+    <div class="video-block">
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/340OXvocRMM" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+      </div>
+      <div class="lyrics-popup">
+        <button class="lyrics-btn" onclick="showLyrics(1)">今はいいんだよ</button>
+        <div class="popup" id="lyrics-1">
+          <div class="popup-content">
+            <span class="close" onclick="hideLyrics(1)">&times;</span>
+            <h3>今はいいんだよ</h3>
+            <br>
+           <p class="verse">
+朝が怖くって起きられない  
+努力はそんなに向いてない  
+泣くことだけが得意になる  
+そんな日々の狭間で  
+ちょっとだけ疲れたんだって  
+星の輝きがしんどいって  
+言えないことだけ増えてって  
+俯く様に
+</p>
+
+<p class="verse">
+明日が明日が来なければ  
+そしたらきっと楽になれる  
+空っぽなのに心が痛むんだ  
+今日がどうにも寂しくってさ  
+眠れないままだけどさ  
+いつか幸せって思えるまで  
+君は君のままでいてよ
+</p>
+
+<p class="verse">
+もうさ強がらなくてもいいんだよ  
+過去の夜の涙ひとつ  
+それを柔く持って歩いて征く  
+それだけで今はいいんだよ
+</p>
+
+<p class="verse">
+いつか君が笑えるような  
+歌を歌えるのなら  
+僕には何も無いけど  
+歌を歌えるのなら  
+泣いちゃう傷の数だけ  
+夜は暖かくなるよ  
+君はさ君のままで笑って
+</p>
+
+<p class="verse">
+今日がどうにも寂しくってさ  
+眠れないままだけどさ  
+いつか幸せって思えるまで  
+君は君のままでいてよ  
+もうさ強がらなくてもいいんだよ  
+過去の夜の涙ひとつ  
+それを柔く持って歩いて征く  
+それだけで今はいいんだよ
+</p>
+
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 2 -->
+    <div class="video-block">
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/yIo2ePCm4bY?list=RDyIo2ePCm4bY&start_radio=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+      </div>
+      <div class="lyrics-popup">
+        <button class="lyrics-btn" onclick="showLyrics(2)">抱きしめるまで</button>
+        <div class="popup" id="lyrics-2">
+          <div class="popup-content">
+            <span class="close" onclick="hideLyrics(2)">&times;</span>
+            <h3>抱きしめるまで</h3>
+             <br>
+            <p>
+ちょっぴりちょっとの寂しさが  
+いつしか涙に変わる様に  
+ちょっぴりちょっとの疲れたを  
+見せない様にこらえるきみ
+</p>
+
+<p>
+嗚呼でもね分かってるよ  
+ホントはねって 無理してたんだ  
+きみを出さないように  
+ねぇねぇ聞いてくれ 独り言だ
+</p>
+
+<p>
+でも確かにさ きみは優しい  
+寂しいことも辛いことも  
+きっときっとだきしめるから
+</p>
+
+<p>
+何も分かんなくて  
+見えなくても  
+でも知ってるよ きみは優しい  
+寂しいことも辛いことも  
+きっときっとだきしめるまで
+</p>
+
+<p>
+正直に生きれなくても  
+上手に今日を笑えなくても  
+傷ついた日々 過去の夜を  
+きっときっとだきしめるから  
+きっときっと愛せるように
+</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Video 3 -->
+    <div class="video-block">
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/CHP7xCe8454" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen></iframe>
+      </div>
+      <div class="lyrics-popup">
+        <button class="lyrics-btn" onclick="showLyrics(3)">それで充分だよ</button>
+        <div class="popup" id="lyrics-3">
+          <div class="popup-content">
+            <span class="close" onclick="hideLyrics(3)">&times;</span>
+            <h3>それで十分だよ</h3>
+            <p>
+嗚呼  
+また上手く眠れない夜が未だにやってくる  
+嗚呼  
+変われない心のすみっこ住み着いた憂鬱  
+ねぇ、  
+泣きそうな毎日の果てに居場所はあるのかな  
+ねぇ、  
+今日と明日の間が終わるまでそばに居てよ
+</p>
+
+<p>
+夢に微睡んで歌を歌う
+</p>
+
+<p>
+覚えてる寂しさも  
+忘れないその痛みも  
+それでもいいんだよ  
+充分だよって言えるのなら  
+夢の果て温もりが  
+心を満たしてゆく  
+この夜だけはさ幸せだよ  
+っていえるように 嗚呼
+</p>
+
+<p>
+間違いだらけでした  
+上手く歩けないままに  
+隠していた感情も  
+今じゃ涙になった
+</p>
+
+<p>
+君は充分やった  
+無理はしないでいいよ  
+消えない星の光  
+夜にただ優しく揺れる
+</p>
+
+<p>
+神様が居たら  
+教えて欲しい  
+この孤独には人生には  
+光が射すの？
+</p>
+
+<p>
+胸が苦しいけれど  
+願い続けているの  
+いつか笑えるよそのままで  
+居てもいいの？
+</p>
+
+<p>
+覚えてる寂しさも  
+忘れないその痛みも  
+それでもいいんだよ  
+充分だよって言えるのなら  
+夢の果て温もりが  
+心を満たしてゆく  
+この夜だけはさ幸せだよ  
+っていえるように 嗚呼
+</p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<!-- <h1 style="text-align: center; font-family: 'Roboto Condensed', sans-serif; font-weight: 700; color: #5b5858;">Listen to MIMI!!!!</h1> -->
+<br>
+<br>
+<!-- <div class="spotify">  
+<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/1l8QbLYANSbLfHkyy5W8xv?utm_source=generator&theme=0" width="70%" height="752" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+ </div>
+  -->
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+          crossorigin="anonymous"></script>
+
+  <!-- Custom JS -->
+  <script>
+    function showLyrics(id) {
+      let popup = document.getElementById("lyrics-" + id);
+      popup.style.display = "flex";
+      setTimeout(() => popup.classList.add("show"), 10); // trigger animation
+    }
+
+    function hideLyrics(id) {
+      let popup = document.getElementById("lyrics-" + id);
+      popup.classList.remove("show");
+      setTimeout(() => popup.style.display = "none", 300); // wait for animation
+    }
+
+    // Close popup if clicking outside content
+    window.addEventListener("click", function(event) {
+      document.querySelectorAll(".popup").forEach(function(popup) {
+        if (event.target === popup) {
+          popup.classList.remove("show");
+          setTimeout(() => popup.style.display = "none", 300);
+        }
+      });
+    });
+  </script>
+<!-- footer -->
+ <footer class="social-footer">
+  <a href="https://open.spotify.com/user/ylgtv6dul5ygof7pvtd8m65i4" target="_blank">Spotify</a>
+  <a href="https://www.youtube.com/@MIMI...official" target="_blank">YouTube</a>
+  <a href="https://x.com/mimi_3mi" target="_blank">Twitter (X)</a>
+</footer>
+
+<style>
+.social-footer {
+  background: #ffffff;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* spacing between links */
+}
+
+.social-footer a {
+  color: #8c8585;
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+.social-footer a:hover {
+  color: #423535; /* darker gray on hover */
+}
+</style>
+
+</body>
+</html>
